@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estatuto da Cidade</title>
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React e ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+
+    <!-- Babel para JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-gray-900">
+    <!-- Container onde o React renderiza -->
+    <div id="root"></div>
+
+    <!-- Seu código React -->
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+      const { motion } = window['framer-motion'];
+
+      const CityStatutePresentation = () => {
+        const [currentSection, setCurrentSection] = useState(0);
+        const [isPlaying, setIsPlaying] = useState(false);
+
+        const sections = [
+          {
+            title: "🏛️ Contexto Histórico e Objetivo da Lei",
+            content: [
+              "📅 Surgimento da lei em 2001 - Uma revolução urbana!",
+              "🚨 Problemas que motivaram: crescimento desordenado, desigualdade social, falta de planejamento",
+              "🎯 Objetivo principal: garantir a função social da cidade e da propriedade"
+            ]
+          },
+          {
+            title: "⚖️ Princípios Fundamentais",
+            content: [
+              "🏠 Função social da propriedade - Não é só ter, é usar direito!",
+              "🏡 Direito à moradia - Todo mundo merece um lar digno",
+              "🌳 Direito à cidade sustentável - Verde, limpa e justa para todos"
+            ]
+          },
+          {
+            title: "🗺️ Diretrizes da Política Urbana",
+            content: [
+              "📊 Ordenação do desenvolvimento social das cidades",
+              "⚖️ Distribuição justa dos benefícios e ônus da urbanização",
+              "💸 Combate à especulação imobiliária - Chega de preços abusivos!"
+            ]
+          },
+          {
+            title: "📋 Plano Diretor",
+            content: [
+              "🔧 Instrumento básico da política urbana - O manual da cidade",
+              "🏙️ Obrigatório em cidades com mais de 20 mil habitantes",
+              "🌱 Define uso do solo, crescimento urbano e preservação ambiental"
+            ]
+          },
+          {
+            title: "🛠️ Instrumentos Urbanísticos Importantes",
+            content: [
+              "🏗️ Outorga onerosa do direito de construir",
+              "💰 IPTU progressivo no tempo - Quanto mais tempo vazio, mais caro!",
+              "🔑 Usucapião especial urbano - Morou, cuidou, é seu!",
+              "🤝 Direito de preempção - Preferência na compra"
+            ]
+          },
+          {
+            title: "👥 Gestão Democrática da Cidade",
+            content: [
+              "🗣️ Participação popular via conselhos, audiências e conferências",
+              "💪 Sociedade construindo políticas urbanas - Sua voz importa!",
+              "🏆 Exemplos práticos: Orçamento participativo em várias cidades"
+            ]
+          }
+        ];
+
+        useEffect(() => {
+          if (isPlaying) {
+            const timer = setTimeout(() => {
+              if (currentSection < sections.length - 1) {
+                setCurrentSection(currentSection + 1);
+              } else {
+                setIsPlaying(false);
+              }
+            }, 5000);
+            return () => clearTimeout(timer);
+          }
+        }, [isPlaying, currentSection, sections.length]);
+
+        const nextSection = () => {
+          if (currentSection < sections.length - 1) {
+            setCurrentSection(currentSection + 1);
+          }
+        };
+
+        const prevSection = () => {
+          if (currentSection > 0) {
+            setCurrentSection(currentSection - 1);
+          }
+        };
+
+        return (
+          <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 text-white p-6 flex flex-col items-center justify-center">
+            <h1 className="text-4xl font-bold mb-4">🏙️ ESTATUTO DA CIDADE 🏙️</h1>
+            <p className="text-lg mb-6">Lei Federal nº 10.257/2001</p>
+
+            <div className="bg-white/20 backdrop-blur-lg p-6 rounded-3xl shadow-lg w-full max-w-4xl">
+              <motion.h2
+                className="text-2xl font-bold text-yellow-300 mb-4 text-center"
+                initial={{ y: -20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+              >
+                {sections[currentSection].title}
+              </motion.h2>
+
+              <ul className="space-y-3">
+                {sections[currentSection].content.map((item, i) => (
+                  <motion.li
+                    key={i}
+                    initial={{ x: 20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: i * 0.1 }}
+                    className="bg-white/10 p-3 rounded-xl border border-white/30"
+                  >
+                    {item}
+                  </motion.li>
+                ))}
+              </ul>
+
+              <div className="flex justify-between mt-6">
+                <button
+                  onClick={prevSection}
+                  disabled={currentSection === 0}
+                  className="px-4 py-2 bg-blue-500 rounded-lg disabled:opacity-40"
+                >
+                  ⬅️ Anterior
+                </button>
+                <button
+                  onClick={nextSection}
+                  disabled={currentSection === sections.length - 1}
+                  className="px-4 py-2 bg-green-500 rounded-lg disabled:opacity-40"
+                >
+                  Próximo ➡️
+                </button>
+                <button
+                  onClick={() => setIsPlaying(!isPlaying)}
+                  className="px-4 py-2 bg-red-500 rounded-lg"
+                >
+                  {isPlaying ? "⏸️ Pausar" : "▶️ Reproduzir"}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<CityStatutePresentation />);
+    </script>
+  </body>
+</html>
